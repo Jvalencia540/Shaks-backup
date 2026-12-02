@@ -1,10 +1,14 @@
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import type { Cuenta, Mesa } from "@/lib/servicio";
 
 export const COLS = 10;
 export const ROWS = 8;
-const CELL = 84; // px por celda de la cuadrícula
-const SIZE = 64; // px de cada mesa
+// El tamaño de cada celda se ajusta al ancho disponible: en celular el plano
+// se puede desplazar de lado (celdas de 56 px, mesas fáciles de tocar) y en
+// computador crece hasta llenar su columna (máximo 96 px por celda).
+const CELL_MIN = 56;
+const CELL_MAX = 96;
+const CELL_INICIAL = 84;
 
 export type EstadoMesa = "libre" | "ocupada" | "lista";
 
@@ -48,8 +52,24 @@ export function MapaMesas({
   editando,
   onMover,
 }: Props) {
+  const marco = useRef<HTMLDivElement>(null);
   const lienzo = useRef<HTMLDivElement>(null);
   const [arrastre, setArrastre] = useState<Arrastre | null>(null);
+  const [CELL, setCell] = useState(CELL_INICIAL);
+  const SIZE = Math.round(CELL * 0.76); // px de cada mesa
+
+  useEffect(() => {
+    const el = marco.current;
+    if (!el) return;
+    const medir = () => {
+      const ancho = el.clientWidth;
+      setCell(Math.max(CELL_MIN, Math.min(CELL_MAX, Math.floor(ancho / COLS))));
+    };
+    medir();
+    const obs = new ResizeObserver(medir);
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   const posicion = (m: Mesa) => ({
     left: m.x * CELL + (CELL - SIZE) / 2,
@@ -102,10 +122,10 @@ export function MapaMesas({
   };
 
   return (
-    <div className="overflow-auto rounded-2xl border-4 border-border bg-card">
+    <div ref={marco} className="overflow-x-auto rounded-2xl border-4 border-border bg-card">
       <div
         ref={lienzo}
-        className="relative"
+        className="relative mx-auto"
         style={{
           width: COLS * CELL,
           height: ROWS * CELL,
@@ -137,7 +157,7 @@ export function MapaMesas({
                 height: SIZE,
                 touchAction: editando ? "none" : undefined,
               }}
-              className={`absolute grid place-items-center border-4 font-display text-2xl shadow-md transition-[box-shadow] ${
+              className={`absolute grid place-items-center border-4 font-display text-xl shadow-md sm:text-2xl transition-[box-shadow] ${
                 m.forma === "redonda" ? "rounded-full" : "rounded-xl"
               } ${COLORES[estado]} ${activa ? "ring-4 ring-gold ring-offset-2 ring-offset-card" : ""} ${
                 editando

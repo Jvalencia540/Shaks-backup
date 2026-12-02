@@ -74,11 +74,11 @@ function PedidoPage() {
 
   if (cuentaQ.isPending)
     return (
-      <main className="mx-auto max-w-6xl px-4 py-6 text-lg text-muted-foreground">Cargando…</main>
+      <main className="mx-auto w-full max-w-[96rem] px-4 sm:px-6 lg:px-8 py-6 text-lg text-muted-foreground">Cargando…</main>
     );
   if (cuentaQ.isError || !cuenta) {
     return (
-      <main className="mx-auto max-w-6xl px-4 py-6">
+      <main className="mx-auto w-full max-w-[96rem] px-4 sm:px-6 lg:px-8 py-6">
         <p className="rounded-2xl bg-destructive px-5 py-4 text-lg font-bold text-destructive-foreground">
           No se encontró esta cuenta.
         </p>
@@ -94,7 +94,7 @@ function PedidoPage() {
   const totalRonda = totalItems(toOrderItems(cart).map((i) => ({ precio: i.price, qty: i.qty })));
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6">
+    <main className="mx-auto w-full max-w-[96rem] px-4 sm:px-6 lg:px-8 py-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <Link to="/" className="text-base font-bold text-primary underline underline-offset-2">
@@ -167,12 +167,13 @@ function PedidoPage() {
         </div>
       )}
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_380px]">
-        <section aria-label="Menú" className="min-w-0">
+      <div className="mt-6 grid gap-6 md:grid-cols-[1fr_320px] lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_420px]">
+        <section aria-label="Menú" className="@container min-w-0">
           {abierta ? <MenuProductos qtyDe={qtyDe} onTocar={tocar} /> : null}
         </section>
 
-        <div className="flex flex-col gap-4">
+        {/* En tablet y computador la ronda queda fija a la derecha mientras se recorre el menú. */}
+        <div className="flex flex-col gap-4 md:sticky md:top-24 md:max-h-[calc(100vh-7rem)] md:self-start md:overflow-y-auto">
           {abierta && (
             <aside className="flex flex-col gap-4 rounded-2xl border-4 border-primary bg-card p-5">
               <h2 className="font-display text-2xl text-foreground">Nueva ronda</h2>

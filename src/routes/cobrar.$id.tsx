@@ -60,11 +60,11 @@ function CobrarPage() {
 
   if (cuentaQ.isPending)
     return (
-      <main className="mx-auto max-w-5xl px-4 py-6 text-lg text-muted-foreground">Cargando…</main>
+      <main className="mx-auto w-full max-w-[96rem] px-4 sm:px-6 lg:px-8 py-6 text-lg text-muted-foreground">Cargando…</main>
     );
   if (cuentaQ.isError || !cuenta) {
     return (
-      <main className="mx-auto max-w-5xl px-4 py-6">
+      <main className="mx-auto w-full max-w-[96rem] px-4 sm:px-6 lg:px-8 py-6">
         <p className="rounded-2xl bg-destructive px-5 py-4 text-lg font-bold text-destructive-foreground">
           No se encontró esta cuenta.
         </p>
@@ -88,7 +88,7 @@ function CobrarPage() {
   const todo = () => setSel(Object.fromEntries(pendientes.map((i) => [i.id, i.qty])));
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-6">
+    <main className="mx-auto w-full max-w-[96rem] px-4 sm:px-6 lg:px-8 py-6">
       <Link
         to="/pedido/$id"
         params={{ id }}
@@ -130,7 +130,7 @@ function CobrarPage() {
           </div>
         </div>
       ) : (
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
+        <div className="mt-6 grid gap-6 md:grid-cols-[1fr_300px] lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_400px]">
           <section
             aria-label="Productos por pagar"
             className="rounded-2xl border-4 border-border bg-card p-5"
@@ -142,13 +142,13 @@ function CobrarPage() {
               <div className="flex gap-2">
                 <button
                   onClick={todo}
-                  className="rounded-lg bg-secondary px-3 py-2 text-sm font-bold text-secondary-foreground"
+                  className="min-h-11 rounded-lg bg-secondary px-4 text-sm font-bold text-secondary-foreground"
                 >
                   Todo
                 </button>
                 <button
                   onClick={() => setSel({})}
-                  className="rounded-lg bg-secondary px-3 py-2 text-sm font-bold text-secondary-foreground"
+                  className="min-h-11 rounded-lg bg-secondary px-4 text-sm font-bold text-secondary-foreground"
                 >
                   Ninguno
                 </button>
@@ -221,7 +221,7 @@ function CobrarPage() {
             )}
           </section>
 
-          <aside className="flex flex-col gap-4 rounded-2xl border-4 border-primary bg-card p-5">
+          <aside className="flex flex-col gap-4 rounded-2xl border-4 border-primary bg-card p-5 md:sticky md:top-24 md:self-start">
             <label className="flex flex-col gap-1.5">
               <span className="text-base font-bold">Quién paga</span>
               <input
@@ -295,7 +295,7 @@ function CobrarPage() {
       {cuenta.pagos.length > 0 && (
         <section aria-label="Pagos registrados" className="mt-8">
           <h2 className="mb-3 font-display text-2xl text-foreground">Pagos registrados</h2>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {cuenta.pagos.map((p) => {
               const items = cuenta.items.filter((i) => i.pago_id === p.id);
               return (

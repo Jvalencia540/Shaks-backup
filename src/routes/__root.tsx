@@ -113,9 +113,9 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 const NAV = [
-  { to: "/", label: "🍽️ Mesas" },
-  { to: "/cocina", label: "🍳 Cocina" },
-  { to: "/metricas", label: "📊 Métricas" },
+  { to: "/", icono: "🍽️", texto: "Mesas" },
+  { to: "/cocina", icono: "🍳", texto: "Cocina" },
+  { to: "/metricas", icono: "📊", texto: "Métricas" },
 ] as const;
 
 function Header() {
@@ -123,43 +123,73 @@ function Header() {
   const nav = NAV.filter((n) => canAccess(n.to, rol));
 
   return (
-    <header className="sticky top-0 z-10 border-b-4 border-primary bg-card shadow-sm print:hidden">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <Link to="/" className="flex items-center gap-3">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary text-2xl text-primary-foreground">
-            🍔
-          </span>
-          <span className="font-display text-3xl tracking-tight text-primary">SHAKS</span>
-        </Link>
-        <nav className="flex flex-wrap items-center gap-2">
-          {nav.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              activeOptions={{ exact: true }}
-              activeProps={{ className: "bg-primary text-primary-foreground" }}
-              inactiveProps={{ className: "bg-secondary text-secondary-foreground" }}
-              className="rounded-xl px-4 py-3 text-base font-bold transition-colors sm:text-lg"
-            >
-              {n.label}
-            </Link>
-          ))}
-          <span className="hidden flex-col items-end px-2 leading-tight md:flex">
-            <span className="max-w-40 truncate text-sm font-bold text-foreground">{nombre}</span>
-            <span className="text-xs font-semibold uppercase text-muted-foreground">
-              {rol === "admin" ? "Administrador" : "Personal"}
+    <>
+      <header className="sticky top-0 z-20 border-b-4 border-primary bg-card shadow-sm print:hidden">
+        <div className="mx-auto flex w-full max-w-[96rem] items-center justify-between gap-3 px-4 py-2.5 sm:px-6 md:py-3 lg:px-8">
+          <Link to="/" className="flex shrink-0 items-center gap-3">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-primary text-2xl text-primary-foreground md:h-12 md:w-12">
+              🍔
             </span>
-          </span>
-          <BotonTema />
-          <button
-            onClick={() => signOut()}
-            className="rounded-xl border-2 border-border px-4 py-2.5 text-base font-bold text-foreground transition-colors hover:bg-secondary sm:text-lg"
+            <span className="font-display text-2xl tracking-tight text-primary md:text-3xl">
+              SHAKS
+            </span>
+          </Link>
+
+          {/* Menú superior: desde tablet (md) en adelante. */}
+          <nav aria-label="Secciones" className="hidden items-center gap-2 md:flex">
+            {nav.map((n) => (
+              <Link
+                key={n.to}
+                to={n.to}
+                activeOptions={{ exact: true }}
+                activeProps={{ className: "bg-primary text-primary-foreground" }}
+                inactiveProps={{ className: "bg-secondary text-secondary-foreground" }}
+                className="rounded-xl px-4 py-3 text-base font-bold transition-colors lg:text-lg"
+              >
+                {n.icono} {n.texto}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <span className="hidden flex-col items-end px-2 leading-tight lg:flex">
+              <span className="max-w-40 truncate text-sm font-bold text-foreground">{nombre}</span>
+              <span className="text-xs font-semibold uppercase text-muted-foreground">
+                {rol === "admin" ? "Administrador" : "Personal"}
+              </span>
+            </span>
+            <BotonTema />
+            <button
+              onClick={() => signOut()}
+              className="min-h-12 rounded-xl border-2 border-border px-4 text-base font-bold text-foreground transition-colors hover:bg-secondary lg:text-lg"
+            >
+              Salir
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Barra inferior: solo en celular, al alcance del pulgar. */}
+      <nav
+        aria-label="Secciones"
+        className="fixed inset-x-0 bottom-0 z-20 grid border-t-4 border-primary bg-card pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
+        style={{ gridTemplateColumns: `repeat(${nav.length}, minmax(0, 1fr))` }}
+      >
+        {nav.map((n) => (
+          <Link
+            key={n.to}
+            to={n.to}
+            activeOptions={{ exact: true }}
+            activeProps={{ className: "bg-primary/10 text-primary" }}
+            inactiveProps={{ className: "text-muted-foreground" }}
+            className="flex min-h-16 flex-col items-center justify-center gap-0.5 text-sm font-bold"
           >
-            Salir
-          </button>
-        </nav>
-      </div>
-    </header>
+            <span className="text-2xl leading-none">{n.icono}</span>
+            {n.texto}
+          </Link>
+        ))}
+      </nav>
+    </>
   );
 }
 
@@ -209,7 +239,10 @@ function AuthGate() {
   return (
     <>
       <Header />
-      <Outlet />
+      {/* En celular deja espacio para la barra inferior. */}
+      <div className="pb-24 md:pb-0 print:pb-0">
+        <Outlet />
+      </div>
     </>
   );
 }

@@ -110,7 +110,7 @@ function MetricasPage() {
       : undefined;
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6">
+    <main className="mx-auto w-full max-w-[96rem] px-4 sm:px-6 lg:px-8 py-6">
       <h1 className="font-display text-3xl text-foreground sm:text-4xl">Panel de Administración</h1>
       <p className="mt-1 text-lg text-muted-foreground">
         {new Date().toLocaleDateString("es-CO", {
@@ -303,40 +303,64 @@ function MetricasPage() {
             Aún no se ha cobrado ninguna cuenta hoy.
           </p>
         ) : (
-          <div className="overflow-hidden rounded-2xl border-4 border-border bg-card shadow-sm">
-            <table className="w-full text-left text-lg">
-              <thead className="bg-secondary text-base font-bold text-secondary-foreground">
-                <tr>
-                  <th className="px-4 py-3">Cuenta</th>
-                  <th className="px-4 py-3">Detalle</th>
-                  <th className="px-4 py-3 text-right">Total</th>
-                </tr>
-              </thead>
-              <tbody>
-                {delivered.map((o) => (
-                  <tr key={o.id} className="border-t border-border">
-                    <td className="px-4 py-3 font-extrabold text-primary">{etiquetaCuenta(o)}</td>
-                    <td className="px-4 py-3">
-                      {o.items.map((i) => `${i.qty}× ${i.nombre}`).join(", ")}
+          <>
+            {/* Celular: cada cuenta es una tarjeta. */}
+            <ul className="flex flex-col gap-3 md:hidden">
+              {delivered.map((o) => (
+                <li key={o.id} className="rounded-2xl border-4 border-border bg-card p-4 shadow-sm">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="font-extrabold text-primary">{etiquetaCuenta(o)}</span>
+                    <span className="text-lg font-bold">{formatCOP(totalItems(o.items))}</span>
+                  </div>
+                  <p className="mt-1 text-base text-muted-foreground">
+                    {o.items.map((i) => `${i.qty}× ${i.nombre}`).join(", ")}
+                  </p>
+                </li>
+              ))}
+              <li className="flex items-baseline justify-between rounded-2xl border-4 border-primary bg-secondary p-4">
+                <span className="text-lg font-extrabold">Total cobrado</span>
+                <span className="text-xl font-extrabold text-primary">
+                  {formatCOP(ventasEntregadas)}
+                </span>
+              </li>
+            </ul>
+
+            {/* Tablet y computador: tabla completa. */}
+            <div className="hidden overflow-x-auto rounded-2xl border-4 border-border bg-card shadow-sm md:block">
+              <table className="w-full text-left text-lg">
+                <thead className="bg-secondary text-base font-bold text-secondary-foreground">
+                  <tr>
+                    <th className="px-4 py-3">Cuenta</th>
+                    <th className="px-4 py-3">Detalle</th>
+                    <th className="px-4 py-3 text-right">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {delivered.map((o) => (
+                    <tr key={o.id} className="border-t border-border">
+                      <td className="px-4 py-3 font-extrabold text-primary">{etiquetaCuenta(o)}</td>
+                      <td className="px-4 py-3">
+                        {o.items.map((i) => `${i.qty}× ${i.nombre}`).join(", ")}
+                      </td>
+                      <td className="px-4 py-3 text-right font-bold">
+                        {formatCOP(totalItems(o.items))}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot className="border-t-4 border-primary bg-secondary">
+                  <tr>
+                    <td colSpan={2} className="px-4 py-3 text-xl font-extrabold">
+                      Total cobrado
                     </td>
-                    <td className="px-4 py-3 text-right font-bold">
-                      {formatCOP(totalItems(o.items))}
+                    <td className="px-4 py-3 text-right text-xl font-extrabold text-primary">
+                      {formatCOP(ventasEntregadas)}
                     </td>
                   </tr>
-                ))}
-              </tbody>
-              <tfoot className="border-t-4 border-primary bg-secondary">
-                <tr>
-                  <td colSpan={2} className="px-4 py-3 text-xl font-extrabold">
-                    Total cobrado
-                  </td>
-                  <td className="px-4 py-3 text-right text-xl font-extrabold text-primary">
-                    {formatCOP(ventasEntregadas)}
-                  </td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
+                </tfoot>
+              </table>
+            </div>
+          </>
         )}
       </section>
     </main>

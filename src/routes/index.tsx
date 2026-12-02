@@ -143,7 +143,7 @@ function MesasPage() {
       role="tab"
       aria-selected={vista === v}
       onClick={() => cambiarVista(v)}
-      className={`flex items-center gap-2 rounded-t-xl px-5 py-3 text-lg font-bold ${
+      className={`flex shrink-0 items-center gap-2 rounded-t-xl px-4 py-3 text-base font-bold sm:px-5 sm:text-lg ${
         vista === v ? "bg-card text-primary" : "bg-secondary text-secondary-foreground"
       }`}
     >
@@ -160,9 +160,9 @@ function MesasPage() {
   const fallo = mesasQ.error ?? cuentasQ.error;
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6">
+    <main className="mx-auto w-full max-w-[96rem] px-4 sm:px-6 lg:px-8 py-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div role="tablist" aria-label="Tipo de servicio" className="flex flex-wrap gap-1">
+        <div role="tablist" aria-label="Tipo de servicio" className="-mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
           {pestaña("salon", "🍽️ Salón", cuentaPorMesa.size)}
           {pestaña("llevar", "🛍️ Para llevar", llevar.length)}
           {pestaña("domicilio", "🛵 Domicilio", domicilios.length)}
@@ -196,7 +196,7 @@ function MesasPage() {
           </button>
         </div>
       ) : vista === "salon" ? (
-        <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_360px]">
+        <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_400px]">
           <section aria-label="Plano del salón" className="flex min-w-0 flex-col gap-3">
             {editando ? (
               <div className="flex flex-wrap items-center gap-2">
@@ -319,14 +319,14 @@ function ServicioExterno({
 }) {
   const cuenta = cuentas.find((c) => c.id === seleccionada);
   return (
-    <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_360px]">
+    <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_400px]">
       <section
         aria-label={tipo === "llevar" ? "Pedidos para llevar" : "Domicilios"}
-        className="flex flex-col gap-3"
+        className="@container flex min-w-0 flex-col gap-3"
       >
         <button
           onClick={() => onSeleccionar(null)}
-          className="self-start rounded-xl bg-primary px-5 py-3 text-lg font-bold text-primary-foreground"
+          className="min-h-12 w-full rounded-xl bg-primary px-5 py-3 sm:w-auto sm:self-start text-lg font-bold text-primary-foreground"
         >
           ＋ {tipo === "llevar" ? "Nuevo para llevar" : "Nuevo domicilio"}
         </button>
@@ -337,7 +337,7 @@ function ServicioExterno({
               : "No hay domicilios abiertos."}
           </p>
         ) : (
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-3 @xl:grid-cols-2 @4xl:grid-cols-3">
             {cuentas.map((c) => (
               <TarjetaCuenta
                 key={c.id}

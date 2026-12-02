@@ -30,14 +30,14 @@ export function Carrito({
               <button
                 aria-label={`Quitar uno de ${l.name}`}
                 onClick={() => onCambiar((ls) => changeLineQty(ls, l.key, -1))}
-                className="grid h-8 w-8 place-items-center rounded-lg bg-destructive text-lg font-bold text-destructive-foreground active:scale-95"
+                className="grid h-10 w-10 place-items-center rounded-lg bg-destructive text-lg font-bold text-destructive-foreground active:scale-95"
               >
                 −
               </button>
               <button
                 aria-label={`Agregar otro de ${l.name}`}
                 onClick={() => onCambiar((ls) => changeLineQty(ls, l.key, 1))}
-                className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-lg font-bold text-primary-foreground active:scale-95"
+                className="grid h-10 w-10 place-items-center rounded-lg bg-primary text-lg font-bold text-primary-foreground active:scale-95"
               >
                 +
               </button>

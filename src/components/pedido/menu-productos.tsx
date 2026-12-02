@@ -52,7 +52,12 @@ export function MenuProductos({
 
   return (
     <>
-      <div role="tablist" aria-label="Categorías del menú" className="flex flex-wrap gap-2">
+      {/* Las categorías se deslizan de lado; si la columna es ancha (computador) se acomodan en filas. */}
+      <div
+        role="tablist"
+        aria-label="Categorías del menú"
+        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 @3xl:flex-wrap"
+      >
         {categorias.map((c) => {
           const active = c.nombre === categoria?.nombre;
           const enPedido = c.productos.reduce((s, p) => s + qtyDe(p.nombre), 0);
@@ -62,7 +67,7 @@ export function MenuProductos({
               role="tab"
               aria-selected={active}
               onClick={() => setCategoriaActiva(c.nombre)}
-              className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-base font-bold transition-colors ${
+              className={`flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-base font-bold transition-colors ${
                 active
                   ? "bg-primary text-primary-foreground"
                   : "bg-secondary text-secondary-foreground"
@@ -82,7 +87,7 @@ export function MenuProductos({
       <div
         role="tabpanel"
         aria-label={categoria?.nombre}
-        className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3"
+        className="mt-4 grid grid-cols-2 gap-3 @lg:grid-cols-3 @4xl:grid-cols-4"
       >
         {categoria?.productos.map((p) => {
           const qty = qtyDe(p.nombre);

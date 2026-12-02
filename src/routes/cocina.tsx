@@ -111,7 +111,7 @@ function CocinaPage() {
     .sort((a, b) => a.desde.localeCompare(b.desde));
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6">
+    <main className="mx-auto w-full max-w-[96rem] px-4 sm:px-6 lg:px-8 py-6">
       <h1 className="font-display text-3xl text-foreground sm:text-4xl">Pantalla de Cocina</h1>
       <p className="mt-1 text-lg text-muted-foreground">
         {pending.length} en preparación · {ready.length} listos para llevar
@@ -144,7 +144,7 @@ function CocinaPage() {
             No hay pedidos pendientes. ¡Buen trabajo! 🎉
           </p>
         ) : (
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {pending.map((c) => {
               const min = minutes(c.desde, now);
               return (
@@ -191,7 +191,7 @@ function CocinaPage() {
             Nada esperando por ahora.
           </p>
         ) : (
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {ready.map((c) => (
               <article
                 key={`${c.cuenta.id}-${c.ronda}-l`}
