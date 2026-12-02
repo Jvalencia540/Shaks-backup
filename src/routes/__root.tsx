@@ -112,6 +112,8 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+const PUBLICAS = ["/landing"];
+
 const NAV = [
   { to: "/", icono: "🍽️", texto: "Mesas" },
   { to: "/cocina", icono: "🍳", texto: "Cocina" },
@@ -206,6 +208,11 @@ function AuthGate() {
   const { session, rol, loading, signOut } = useAuth();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isLogin = pathname === "/login";
+
+  // Páginas públicas para cualquier visitante, con o sin sesión, sin el encabezado interno.
+  if (PUBLICAS.includes(pathname)) {
+    return <Outlet />;
+  }
 
   if (loading) {
     return <FullScreenMessage>Cargando…</FullScreenMessage>;

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { useAuth } from "@/lib/auth";
 import { BotonTema } from "@/lib/tema";
@@ -86,6 +86,13 @@ function LoginPage() {
             {submitting ? "Ingresando…" : "INGRESAR"}
           </button>
         </form>
+
+        <p className="mt-6 text-center text-base text-muted-foreground">
+          ¿Tiene un restaurante?{" "}
+          <Link to="/landing" className="font-bold text-primary underline underline-offset-4">
+            Conozca Shaks y pida 14 días gratis
+          </Link>
+        </p>
       </div>
     </main>
   );

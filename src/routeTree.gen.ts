@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CocinaRouteImport } from './routes/cocina'
+import { Route as LandingRouteImport } from './routes/landing'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MetricasRouteImport } from './routes/metricas'
 import { Route as CobrarIdRouteImport } from './routes/cobrar.$id'
@@ -25,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const CocinaRoute = CocinaRouteImport.update({
   id: '/cocina',
   path: '/cocina',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LandingRoute = LandingRouteImport.update({
+  id: '/landing',
+  path: '/landing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -56,6 +62,7 @@ const ReciboIdRoute = ReciboIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cocina': typeof CocinaRoute
+  '/landing': typeof LandingRoute
   '/login': typeof LoginRoute
   '/metricas': typeof MetricasRoute
   '/cobrar/$id': typeof CobrarIdRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cocina': typeof CocinaRoute
+  '/landing': typeof LandingRoute
   '/login': typeof LoginRoute
   '/metricas': typeof MetricasRoute
   '/cobrar/$id': typeof CobrarIdRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/cocina': typeof CocinaRoute
+  '/landing': typeof LandingRoute
   '/login': typeof LoginRoute
   '/metricas': typeof MetricasRoute
   '/cobrar/$id': typeof CobrarIdRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/cocina'
+    | '/landing'
     | '/login'
     | '/metricas'
     | '/cobrar/$id'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/cocina'
+    | '/landing'
     | '/login'
     | '/metricas'
     | '/cobrar/$id'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/cocina'
+    | '/landing'
     | '/login'
     | '/metricas'
     | '/cobrar/$id'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CocinaRoute: typeof CocinaRoute
+  LandingRoute: typeof LandingRoute
   LoginRoute: typeof LoginRoute
   MetricasRoute: typeof MetricasRoute
   CobrarIdRoute: typeof CobrarIdRoute
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/cocina'
       fullPath: '/cocina'
       preLoaderRoute: typeof CocinaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/landing': {
+      id: '/landing'
+      path: '/landing'
+      fullPath: '/landing'
+      preLoaderRoute: typeof LandingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CocinaRoute: CocinaRoute,
+  LandingRoute: LandingRoute,
   LoginRoute: LoginRoute,
   MetricasRoute: MetricasRoute,
   CobrarIdRoute: CobrarIdRoute,
